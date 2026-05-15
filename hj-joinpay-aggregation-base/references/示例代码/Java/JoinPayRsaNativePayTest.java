@@ -23,7 +23,7 @@ public class JoinPayRsaNativePayTest {
     static final String BASE_URL          = "https://trade.joinpay.cc";         // 测试环境
     static final String MERCHANT_NO       = "888100500008456";                   // 商户号
     static final String TRADE_MERCHANT_NO = "your_trade_merchant_no";         // 报备商户号（必填，在商户后台「报备管理」获取）
-    static final String NOTIFY_URL        = "http://10.30.50.49:8090/notify_url.jsp"; // 回调地址
+    static final String NOTIFY_URL        = "http://localhost:8080/notify_url.jsp"; // 回调地址（允许本地调试）
 
     // RSA私钥（PKCS8格式），请替换为你的真实私钥
     static final String RSA_PRIVATE_KEY   = "-----BEGIN PRIVATE KEY-----\n"

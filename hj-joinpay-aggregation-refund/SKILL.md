@@ -18,6 +18,7 @@ metadata:
         - JOINPAY_MERCHANT_KEY
         - JOINPAY_RSA_PRIVATE_KEY
         - JOINPAY_RSA_PUBLIC_KEY
+        - JOINPAY_NOTIFY_URL
 ---
 
 # 聚合支付 - 退款
@@ -26,11 +27,19 @@ metadata:
 
 ---
 
+## 适配版本与定位
+
+| 项目 | 内容 |
+|------|------|
+| Skill 版本 | `1.1.0` |
+| 定位 | 聚合支付退款 |
+| 适用范围 | 退款申请、退款查询、退款信息查询 |
+
 ## 前置依赖
 
 | 项目 | 引用 |
 |------|------|
-| **凭据收集**（代码生成前必须完成） | [credential-collection.md](../hj-payment-integration/shared-rules/credential-collection.md) （退款只需 merchant_no + 密钥，无需 notify_url） |
+| **凭据收集**（代码生成前必须完成） | [credential-collection.md](../hj-payment-integration/shared-rules/credential-collection.md) （退款需要 merchant_no + 密钥 + notify_url） |
 | **签名硬约束** | [signing-constraints.md](../hj-payment-integration/shared-rules/signing-constraints.md) |
 | **接口稳定性** | [interface-stability.md](../hj-payment-integration/shared-rules/interface-stability.md) |
 
@@ -61,7 +70,7 @@ metadata:
 | p3_RefundOrderNo | 是 | 退款订单号（全局唯一） | `REF_ORDER20260413001` |
 | p4_RefundAmount | 是 | 退款金额（元），精确到分 | `10.50` |
 | p5_RefundReason | 是 | 退款原因 | `用户申请退款` |
-| p6_NotifyUrl | 否 | 退款结果通知地址 | `https://your-domain.com/refund-notify` |
+| p6_NotifyUrl | **是** | 退款结果通知地址 | `https://your-domain.com/refund-notify` |
 | hmac | 是 | 签名 | — |
 
 ### 响应参数
